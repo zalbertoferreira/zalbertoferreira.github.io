@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Appendix</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <style>
+    html, body { height: 100%; margin: 0; font-family: Inter, system-ui, sans-serif; color: #1f2937; }
+    body { display: flex; flex-direction: column; }
+    #bar { padding: 10px 16px; font-size: 14px; border-bottom: 1px solid #e5e7eb; }
+    iframe { flex: 1; border: 0; width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="bar">Opening the online appendix…</div>
+  <script>
+    // The file is encrypted. The key is the part of the link after "#", which browsers do not send to the server.
+    (async () => {
+      const bar = document.getElementById('bar');
+      const m = decodeURIComponent(location.href).match(/#([0-9a-f]{64})(?:#(.+))?$/);
+      if (!m) { bar.textContent = 'This appendix opens only from the links inside the paper.'; return; }
+      try {
+        const r = await fetch('v15122026_bocconicepr.bin');
+        if (!r.ok) throw new Error('file not found');
+        const data = new Uint8Array(await r.arrayBuffer());
+        const raw = Uint8Array.from(m[1].match(/../g), h => parseInt(h, 16));
+        const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+        const pdf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, key, data.slice(12));
+        const url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = 'SecondChances_OnlineAppendix.pdf'; a.textContent = 'Download the online appendix (PDF)';
+        bar.replaceChildren(a);
+        bar.dataset.bytes = pdf.byteLength;
+        const f = document.createElement('iframe');
+        f.title = 'Online Appendix';
+        f.src = url + (m[2] ? '#nameddest=' + encodeURIComponent(m[2]) : '');
+        document.body.appendChild(f);
+      } catch (e) { bar.textContent = 'The appendix could not be opened. Please use the link inside the paper.'; }
+    })();
+  </script>
+</body>
+</html>
