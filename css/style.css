@@ -167,6 +167,7 @@ section { margin-bottom: 52px; }
 .paper .chev { color: var(--accent); flex-shrink: 0; font-size: .8rem; transition: transform .2s ease; }
 .paper[open] .chev { transform: rotate(90deg); }
 .paper .pbody { padding: 0 20px 20px; }
+.paper-static { padding: 17px 20px; }
 .paper .status { display: inline-block; font-size: .76rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-dk); background: var(--tint); padding: 2px 9px; border-radius: 20px; margin-bottom: 10px; }
 .plinks { display: flex; gap: 16px; flex-wrap: wrap; font-size: .92rem; margin-top: 4px; }
 
@@ -208,6 +209,7 @@ section { margin-bottom: 52px; }
   .tint-panel { padding: 18px 18px; }
   .cite { padding: 12px 14px; }
   .paper > summary { padding: 15px 16px; gap: 10px; }
+  .paper-static { padding: 15px 16px; }
   .paper .ptitle { font-size: 1rem; }
   .paper .pbody { padding: 0 16px 18px; }
   .tb-nav a { font-size: .9rem; padding: 5px 9px; }
